@@ -1,0 +1,20 @@
+# Archivos generados por Gradle y Kotlin
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Configuración local de Android Studio y del SDK
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Archivos del sistema operativo
+Thumbs.db
+.DS_Store
+
+# Archivos temporales de Office (bitácora abierta)
+~$*.xlsx

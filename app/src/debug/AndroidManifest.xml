@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agregar a la variante de desarrollo la configuración que permite HTTP sin cifrar hacia el back local (RNFM-07) -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application android:networkSecurityConfig="@xml/seguridad_red_desarrollo" />
+
+</manifest>
