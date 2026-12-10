@@ -2,4 +2,70 @@
 <resources>
     <!-- Nombre visible de la app debajo del ícono -->
     <string name="app_name">ReservaEstética</string>
+
+    <!-- Textos de la pantalla de acceso -->
+    <string name="acceso_boton_acceder">Acceder</string>
+    <string name="acceso_boton_registrarse">Registrarse</string>
+    <string name="acceso_boton_cargar_qr">Cargar QR</string>
+
+    <!-- Textos de la pantalla de inicio de sesión (RFM-03) -->
+    <string name="inicio_sesion_titulo">Iniciar sesión</string>
+    <string name="inicio_sesion_boton">Ingresar</string>
+
+    <!-- Textos de la pantalla de registro (RFM-01) -->
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_boton">Registrarme</string>
+
+    <!-- Textos de la pantalla de escaneo del QR (RFM-02, RNFM-09) -->
+    <string name="escaneo_qr_titulo">Escaneá el QR del centro</string>
+    <string name="escaneo_qr_indicacion">Apuntá la cámara al código QR que te dieron en el centro.</string>
+    <string name="permiso_camara_mensaje">Para registrarte necesitamos usar la cámara y leer el QR del centro.</string>
+    <string name="permiso_camara_boton">Dar permiso</string>
+
+    <!-- Nombres de los campos de los formularios -->
+    <string name="campo_email">Email</string>
+    <string name="campo_contrasena">Contraseña</string>
+    <string name="campo_nombre">Nombre</string>
+    <string name="campo_apellido">Apellido</string>
+    <string name="campo_telefono">Teléfono</string>
+    <string name="campo_provincia">Provincia</string>
+    <string name="campo_localidad">Localidad</string>
+
+    <!-- Avisos al elegir la localidad (RF-34) -->
+    <string name="localidad_sin_resultados">No hay localidades con ese nombre</string>
+    <string name="elegir_provincia_primero">Elegí primero la provincia</string>
+
+    <!-- Descripciones del botón para ver u ocultar la contraseña (accesibilidad) -->
+    <string name="mostrar_contrasena">Mostrar contraseña</string>
+    <string name="ocultar_contrasena">Ocultar contraseña</string>
+
+    <!-- Textos de la lista de centros (RFM-10) -->
+    <string name="centros_titulo">Mis centros</string>
+    <string name="centro_principal">Principal</string>
+    <string name="centros_vacio">Todavía no estás asociado a ningún centro.</string>
+    <string name="categoria_damas">Damas</string>
+    <string name="categoria_caballeros">Caballeros</string>
+    <string name="categoria_unisex">Unisex</string>
+
+    <!-- Textos de la búsqueda de centros (RFM-14) -->
+    <string name="buscar_centros">Buscar centros</string>
+    <string name="categoria_todas">Todas</string>
+    <string name="busqueda_elegir_localidad">Elegí una localidad para ver sus centros.</string>
+    <string name="busqueda_sin_resultados">No hay centros con esos filtros en esa localidad.</string>
+    <string name="centro_agregar">Agregar a mis centros</string>
+
+    <!-- Textos del detalle del centro (RFM-11) -->
+    <string name="centro_servicios">Servicios</string>
+    <string name="centro_horarios">Horarios de atención</string>
+    <string name="centro_imagen_descripcion">Imagen %1$d de %2$s</string>
+    <string name="centro_duracion_minutos">%1$d min</string>
+    <string name="centro_horario_franja">%1$s a %2$s</string>
+    <string name="centro_sin_servicios">El centro todavía no tiene servicios disponibles.</string>
+    <string name="centro_sin_horarios">El centro todavía no cargó sus horarios.</string>
+
+    <!-- Textos comunes -->
+    <string name="reintentar">Reintentar</string>
+    <string name="volver">Volver</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="mensaje_solo_clientes">Esta app es solo para clientes. Ingresá desde el sitio web.</string>
 </resources>

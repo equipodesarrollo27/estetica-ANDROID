@@ -14,7 +14,12 @@
 | QM6 | Versión mínima de Android | `minSdk` 26 (Android 8.0). | RNFM-02 |
 | QM7 | Funciones que faltan en el back | Se hacen antes de las pantallas que las usan. | B1 a B3 |
 | QM8 | Dónde se prueba | Celular físico conectado por USB. | RNFM-06 |
+| QM9 | ¿El QR es obligatorio para registrarse en la app? (en el back `codigoQr` es opcional) | ~~Sí~~ → **Opcional por ahora** (29/11): la pantalla de acceso ofrece Acceder, Registrarse (sin QR) y Cargar QR (escáner → registro con el código). El QR se retoma más adelante; sin QR el cliente queda sin centro asociado. | RFM-02 |
+| QM10 | Cómo cifrar el token en DataStore | Con el Android Keystore (AES/GCM), sin dependencias nuevas. | RNFM-08 |
+| QM11 | Navegación entre pantallas | Manual, con un estado en `ActividadPrincipal` (sin `navigation-compose`). | RNFM-04 |
 
 ## 2. Pendientes
 
-Ninguna por ahora.
+| # | Pregunta | Impacto |
+|---|---|---|
+| QM12 | Texto o URL de la política de privacidad que se muestra en el registro | RNFM-15 |

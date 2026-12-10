@@ -35,19 +35,37 @@
 | `POST /api/autenticacion/registro` | `RegistroDto` | **201** `TokenDto` |
 | `POST /api/autenticacion/inicio-sesion` | `InicioSesionDto` | **200** `TokenDto` |
 
-- **RegistroDto:** `email` (obligatorio, hasta 150), `contrasena` (obligatoria), `nombre` (hasta 80), `apellido` (hasta 80), `telefono` (hasta 30), `codigoQr` (opcional, hasta 100: el texto leído del QR del centro).
+- **RegistroDto:** `email` (obligatorio, hasta 150), `contrasena` (obligatoria), `nombre` (hasta 80), `apellido` (hasta 80), `telefono` (hasta 30), `localidadId` (obligatorio desde el 30/11/2026, RF-34: id de la localidad del cliente; si falta, 400 con el error en `errores.localidadId`; si no existe, 400 "La localidad no existe"), `codigoQr` (opcional, hasta 100: el texto leído del QR del centro).
 - **InicioSesionDto:** `email`, `contrasena`.
 - **TokenDto:** `token`, `rol`.
+
+## 2b. Ubicación (pública, solo GET, RF-34)
+
+| Método y ruta | Respuesta |
+|---|---|
+| `GET /api/ubicacion/paises` | **200** lista de `PaisDto` (hoy solo Argentina) |
+| `GET /api/ubicacion/paises/{paisId}/provincias` | **200** lista de `ProvinciaDto` ordenada por nombre; **404** si el país no existe |
+| `GET /api/ubicacion/provincias/{provinciaId}/localidades` | **200** lista de `LocalidadDto` ordenada por nombre; **404** si la provincia no existe |
+
+- **PaisDto:** `id`, `nombre`.
+- **ProvinciaDto:** `id`, `nombre`.
+- **LocalidadDto:** `id`, `nombre`, `departamento` (partido o departamento; la app lo muestra solo cuando dos localidades de la provincia se llaman igual).
 
 ## 3. Centros (rol CLIENTE)
 
 | Método y ruta | Respuesta |
 |---|---|
 | `GET /api/centros` | Lista de `CentroDto` |
-| `GET /api/centros/{id}` | `CentroDto` |
+| `GET /api/centros/busqueda?localidadId={id}&categoria={cat}` | Lista de `CentroDto` activos de la localidad, ordenados por nombre; `categoria` es opcional (sin ella, todas). **400** si la categoría no es válida o falta `localidadId`; **404** si la localidad no existe |
+| `GET /api/centros/{id}` | `CentroDto` de cualquier centro **activo**, esté o no asociado (desde el 30/11/2026); **404** si no existe o está suspendido |
+| `POST /api/centros/{id}/asociacion` | **201** `CentroDto` ya asociado; si es el primer centro del cliente queda como principal. **400** "Ya estás asociado a este centro"; **404** si no existe o está suspendido |
+| `GET /api/ubicacion/mi-localidad` | `UbicacionDto` del cliente: `provincia` (`ProvinciaDto`) y `localidad` (`LocalidadDto`), las dos en `null` si no tiene. Exige token de CLIENTE (401 sin token, 403 con otro rol) |
 | `GET /imagenes/...` (pública) | Archivo de imagen; la ruta viene en `imagenes[].url` |
 
-- **CentroDto:** `id`, `nombre`, `categoria` (`DAMAS` · `CABALLEROS` · `UNISEX`), `direccion`, `localidad`, `telefono`, `esPrincipal`, `imagenes` (`id`, `url`, `orden`), `servicios` (`id`, `nombre`, `precio`, `duracionMinutos`, `activo`), `horarios` (`HorarioAtencionDto`).
+- **CentroDto:** `id`, `nombre`, `categoria` (`DAMAS` · `CABALLEROS` · `UNISEX`), `direccion`, `localidad`, `telefono`, `esPrincipal`, `estaAsociado` (si el centro está entre los del cliente), `imagenes` (`EstablecimientoImagenDto`), `servicios` (`ServicioDto`), `horarios` (`HorarioAtencionDto`). `GET /api/centros` ya devuelve el principal primero y solo los centros activos.
+- **EstablecimientoImagenDto:** `id`, `url`, `orden` (1 a 10).
+- **ServicioDto:** `id`, `nombre`, `precio` (decimal), `duracionMinutos`, `activo`.
+- **HorarioAtencionDto:** `id`, `diaSemana` (1 = lunes … 7 = domingo), `horaApertura`, `horaCierre` (`"09:00:00"`), `capacidad`.
 
 ## 4. Reservas y pago (rol CLIENTE)
 

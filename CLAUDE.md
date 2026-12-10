@@ -36,6 +36,7 @@
   - `ui.pantalla`: pantallas de Compose y sus ViewModel; sin llamadas directas a la API.
   - `ui.componente`: componentes de Compose reutilizables.
   - `ui.tema`: colores, tipografía y tema de Material 3.
+  - `ui.formato`: funciones para mostrar datos en pantalla (importes `es-AR`, horas, URL de imágenes); sin Compose.
   - `datos.remoto`: interfaz de Retrofit y configuración de OkHttp (URL base, token).
   - `datos.local`: DataStore (token y datos de la sesión).
   - `datos.repositorio`: repositorios que usan los ViewModel; unen lo remoto y lo local.

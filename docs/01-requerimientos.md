@@ -24,7 +24,7 @@ La app solo la usan los **clientes** (rol `CLIENTE`). La administración del cen
 
 | ID | Requerimiento | Req. del back | Endpoint | Back | Origen |
 |---|---|---|---|---|---|
-| RFM-01 | Registrarse con email, contraseña, nombre, apellido y teléfono (el teléfono se usa para los recordatorios por WhatsApp). | RF-24, RF-32 | `POST /api/autenticacion/registro` | ✅ | R |
+| RFM-01 | Registrarse con email, contraseña, nombre, apellido, teléfono (el teléfono se usa para los recordatorios por WhatsApp) y **provincia y localidad** (obligatoria desde el 30/11/2026; la localidad se busca escribiendo y muestra el partido cuando el nombre se repite). | RF-24, RF-32, RF-34 | `POST /api/autenticacion/registro`, `GET /api/ubicacion/**` | ✅ | R |
 | RFM-02 | **Escanear el QR** del centro con la cámara antes de registrarse; la app envía el código leído en `codigoQr` y el cliente queda asociado a ese centro. | RF-22, RF-22b | `POST /api/autenticacion/registro` (campo `codigoQr`) | ✅ | R |
 | RFM-03 | Iniciar sesión con email y contraseña. | RF-24 | `POST /api/autenticacion/inicio-sesion` | ✅ | R |
 | RFM-04 | Rechazar el ingreso si el usuario no tiene rol `CLIENTE` e indicarle que use el front web. | RNF-05 | — (se lee `rol` de la respuesta) | ✅ | P |
@@ -39,7 +39,7 @@ La app solo la usan los **clientes** (rol `CLIENTE`). La administración del cen
 | RFM-11 | Ver el centro: **nombre**, **categoría** (damas, caballeros o unisex), dirección, localidad, teléfono, **imágenes** (hasta 10), **servicios** con precio y duración, y horarios de atención. | RF-23, RF-02, RF-04 | `GET /api/centros/{id}` e imágenes en `/imagenes/**` | ✅ | R |
 | RFM-12 | Asociarse a **otro centro** escaneando su QR, con la sesión ya iniciada. | RF-22d | — | ❌ | R |
 | RFM-13 | Marcar un centro como **principal**. | RF-22d, RN-13 | — | ❌ | R |
-| RFM-14 | Buscar o filtrar centros por cercanía, nombre o categoría. | RF-33 | — | ❌ | P (es P también en el back) |
+| RFM-14 | Buscar o filtrar centros por cercanía, nombre o categoría. **Hecho el 30/11/2026 por localidad y categoría** (la cercanía es por localidad, RF-34; el nombre queda pendiente): arranca con la localidad del cliente, se puede elegir otra (viajes), y desde el detalle se agrega el centro a "Mis centros" sin QR (el primero queda como principal). | RF-33, RF-34, RF-22d | `GET /api/centros/busqueda`, `GET /api/ubicacion/mi-localidad`, `POST /api/centros/{id}/asociacion` | ✅ (parcial: sin búsqueda por nombre) | P (es P también en el back) |
 
 ### 2.3 Reservas y pago
 
